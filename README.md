@@ -69,7 +69,7 @@ Alle Änderungen kommen dort sofort an. Fällt das Internet kurz aus, bleiben Re
 Die Traefik-Werte sind in `.env.example` und `docker-compose.yml` schon voreingestellt
 (Netz `proxy`, Entrypoint `websecure`, Certresolver `le`, wie beim Attendix-Stack).
 
-**1. DNS bei Strato:** A-Record der gewünschten Subdomain (Vorschlag `werk.attendix.de`) → IP der VPS.
+**1. DNS bei Strato:** A-Record der gewünschten Subdomain `analyse.cloud-eck.de` → IP der VPS.
 
 **2. Auf der VPS** (als root oder mit sudo):
 
@@ -93,10 +93,10 @@ Das Repo ist privat. Für `git clone` braucht die VPS deshalb Zugriff, z. B. ein
 **3. Test:**
 
 ```bash
-curl -s https://werk.attendix.de/healthz          # -> ok
+curl -s https://analyse.cloud-eck.de/healthz          # -> ok
 ```
 
-Danach im Browser `https://werk.attendix.de/presenter` öffnen. Das erste Zertifikat kann ein paar Sekunden dauern.
+Danach im Browser `https://analyse.cloud-eck.de/presenter` öffnen. Das erste Zertifikat kann ein paar Sekunden dauern.
 
 Die Werte für andere Server findest du so heraus:
 
