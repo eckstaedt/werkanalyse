@@ -723,6 +723,7 @@ addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   if (map[k]) { setTool(map[k]); return; }
   if (k === 'b') { setLive({ blackout: !live.blackout }); return; }
+  if (k === 'l') { $('zoomLive').click(); return; }
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); stepSystem(1); return; }
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); stepSystem(-1); return; }
   if (e.key === ' ') { spaceDown = true; ed.classList.add('panning'); e.preventDefault(); return; }

@@ -59,7 +59,7 @@ Schon vorbereitet (alles zuerst ausgeblendet):
 - **Schwarz (B)**: Der Beamer wird schwarz.
 - **Chor / Orchester** (Werkzeugleiste): springt im Editor zur jeweiligen Partitur.
 
-Tastatur: `V` Auswahl · `R` Rechteck · `E` Ellipse · `N` Ton · `T` Atem · `P` Stift · `A` Ausschnitt · `H`/Leertaste Hand · `←/→` System · `B` Schwarz · `Esc`
+Tastatur: `V` Auswahl · `R` Rechteck · `E` Ellipse · `N` Ton · `T` Atem · `P` Stift · `A` Ausschnitt · `H`/Leertaste Hand · `←/→` System · `L` Editor zum Live-Ausschnitt · `B` Schwarz · `Esc`
 
 ### Ablauf am Freitag
 
