@@ -35,6 +35,7 @@ Schon vorbereitet (alles zuerst ausgeblendet):
 - **Ein-/Ausblenden**: Klick auf das Auge 👁 bei einem Punkt, einer Kategorie (ganze Farbe) oder einem Abschnitt. „Alles aus“ blendet alles aus.
 - **Direkt in der Partitur** (Werkzeug ↖ Auswahl): Tippen oder Klicken auf eine ausgeblendete (blasse) Markierung blendet sie ein.
   **Doppeltippen** bzw. Doppelklick zoomt das Publikum auf diese Markierung.
+  Doppeltippen auf eine freie Stelle einer Seite zeigt dem Publikum die ganze Seite.
 - **Ausschnitt fürs Publikum**:
   - mit ◀ ▶ (oder den Pfeiltasten) System für System weiter,
   - in der Liste eine Seite oder ein System wählen,

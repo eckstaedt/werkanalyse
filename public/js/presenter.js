@@ -563,7 +563,10 @@ ed.addEventListener('pointerup', (e) => {
   if (!drag) return;
   const d = drag; drag = null;
   if (d.mode === 'pan') {
-    if (d.clickEmpty && !d.moved && (sel.shape || sel.point)) { sel = { point: sel.point, shape: null }; renderAll(); }
+    if (d.clickEmpty && !d.moved) {
+      if (tapPage(d.w)) return;
+      if (sel.shape || sel.point) { sel = { point: sel.point, shape: null }; renderAll(); }
+    }
     return;
   }
   if (d.mode === 'move' && !d.moved) { tapMark(d.pointId); return; }
@@ -612,6 +615,23 @@ function tapMark(pointId) {
   if (!it) return;
   if (dbl) { zoomToPoint(it.point, true); toast(`Publikum zoomt auf „${it.point.name}“`); return; }
   if (!it.point.visible) { commit((d) => { findPoint(d, pointId).point.visible = true; }); toast(`„${it.point.name}“ eingeblendet`); }
+}
+// Doppeltippen auf eine leere Stelle einer Seite: Publikum sieht die ganze Seite
+let lastPageTap = { n: 0, t: 0 };
+function tapPage(w) {
+  const pg = pageAt(L, w.x, w.y);
+  const inside = w.x >= pg.x && w.x <= pg.x + pg.w && w.y >= pg.y && w.y <= pg.y + pg.h;
+  if (!inside) { lastPageTap = { n: 0, t: 0 }; return false; }
+  const now = performance.now();
+  if (lastPageTap.n === pg.n && now - lastPageTap.t < 400) {
+    lastPageTap = { n: 0, t: 0 };
+    setLive({ cam: pageCam(pg.n) });
+    const col = L.columns[pg.col];
+    toast(`Publikum: ${col.name}, Seite ${pg.n - col.first + 1}`);
+    return true;
+  }
+  lastPageTap = { n: pg.n, t: now };
+  return false;
 }
 const round = (v) => Math.round(v * 100) / 100;
 
