@@ -20,6 +20,9 @@ textarea { width: 100%; resize: vertical; }
 .stage { position: relative; overflow: hidden; background: var(--stagebg); touch-action: none; user-select: none; }
 .stage .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .stage .base .page { position: absolute; background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.35); image-rendering: auto; }
+.stage .col-title { position: absolute; color: #fff; font: 600 16px system-ui, sans-serif; text-align: center; opacity: .8; }
+.mark .symbol { stroke: none; }
+.toolbar select { padding: 2px 3px; }
 .stage .hires { position: absolute; inset: 0; pointer-events: none; transition: opacity .15s; }
 .stage .hires canvas { position: absolute; }
 .stage .over { pointer-events: none; }
@@ -93,10 +96,11 @@ body.presenter { display: flex; flex-direction: column; overflow: hidden; font-s
 .editor-wrap { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .toolbar { display: flex; gap: 5px; align-items: center; padding: 6px 8px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .toolbar .sep { width: 1px; height: 22px; background: var(--line); margin: 0 3px; }
-.toolbar input[type=number] { width: 52px; }
+.toolbar input[type=number] { width: 48px; }
+.toolbar .jump { display: inline-flex; gap: 4px; }
 .toolbar .target { margin-left: auto; font-size: 13px; }
 .editor { flex: 1; min-height: 0; cursor: default; }
-.editor[data-tool=rect], .editor[data-tool=ellipse], .editor[data-tool=note], .editor[data-tool=pen], .editor[data-tool=frame] { cursor: crosshair; }
+.editor[data-tool=rect], .editor[data-tool=ellipse], .editor[data-tool=note], .editor[data-tool=pen], .editor[data-tool=frame], .editor[data-tool=breath] { cursor: crosshair; }
 .editor[data-tool=pan], .editor.panning { cursor: grab; }
 .ui .liveframe { fill: none; stroke: #ff3b30; vector-effect: none; }
 .ui .liveframe-label { fill: #ff3b30; font-weight: 700; font-family: system-ui, sans-serif; }

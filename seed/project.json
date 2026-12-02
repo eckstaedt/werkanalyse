@@ -189,7 +189,7 @@
        "color": null,
        "style": "fill",
        "showLabel": true,
-       "text": "1 Und ich sah einen neuen Himmel und eine neue Erde; denn der erste Himmel und die erste Erde verging, und das Meer ist nicht mehr.\n2 Und ich, Johannes, sah die heilige Stadt, das neue Jerusalem, von Gott aus dem Himmel herabfahren, bereitet als eine geschmückte Braut ihrem Manne.\n3 Und hörte eine große Stimme von dem Stuhl, die sprach: Siehe da, die Hütte Gottes bei den Menschen! Und er wird bei ihnen wohnen, und sie werden sein Volk sein, und er selbst, Gott mit ihnen, wird ihr Gott sein;\n4 und Gott wird abwischen alle Tränen von ihren Augen, und der Tod wird nicht mehr sein, noch Leid noch Geschrei noch Schmerz wird mehr sein; denn das Erste ist vergangen.\n— Offenbarung 21,1–4 (Luther 1912)",
+       "text": "1 Und ich sah einen neuen Himmel und eine neue Erde; denn der erste Himmel und die erste Erde sind vergangen, und das Meer gibt es nicht mehr.\n2 Und ich, Johannes, sah die heilige Stadt, das neue Jerusalem, von Gott aus dem Himmel herabsteigen, zubereitet wie eine für ihren Bräutigam geschmückte Braut.\n3 Und ich hörte eine laute Stimme aus dem Himmel sagen: Siehe, das Zelt Gottes bei den Menschen! Und er wird bei ihnen wohnen, und sie werden sein Volk sein, und Gott selbst wird bei ihnen sein, ihr Gott.\n4 Und Gott wird abwischen alle Tränen von ihren Augen, und der Tod wird nicht mehr sein, weder Leid noch Geschrei noch Schmerz wird mehr sein; denn das Erste ist vergangen.\n— Offenbarung 21,1–4 (Schlachter 2000)",
        "note": "",
        "shapes": []
       }
@@ -198,7 +198,7 @@
    ]
   },
   {
-   "id": "sec52",
+   "id": "sec53",
    "title": "3 · Partitur kennenlernen",
    "categories": [
     {
@@ -355,10 +355,10 @@
      "points": []
     },
     {
-     "id": "c47",
+     "id": "c48",
      "name": "Atempausen",
      "color": "#00acc1",
-     "note": "",
+     "note": "Stellen komplett markiert – Atemzeichen vor Ort setzen",
      "points": [
       {
        "id": "p41",
@@ -449,24 +449,35 @@
          "h": 197.6
         }
        ]
+      },
+      {
+       "id": "p47",
+       "name": "Atemzeichen",
+       "visible": false,
+       "color": null,
+       "style": "fill",
+       "showLabel": true,
+       "text": "",
+       "note": "Mit dem Werkzeug ’ Atem (Taste T) setzen",
+       "shapes": []
       }
      ]
     },
     {
-     "id": "c48",
+     "id": "c49",
      "name": "Orchesterpartitur – besondere Stellen",
      "color": "#5e35b1",
-     "note": "",
+     "note": "Orchesterpartitur rechts neben der Chorpartitur; eigene Taktzählung (T. 1–92, mit Vorspiel)",
      "points": []
     },
     {
-     "id": "c51",
+     "id": "c52",
      "name": "Harmonische Analyse",
      "color": "#c0ca33",
      "note": "",
      "points": [
       {
-       "id": "p50",
+       "id": "p51",
        "name": "Takt 14",
        "visible": false,
        "color": null,
@@ -476,7 +487,7 @@
        "note": "",
        "shapes": [
         {
-         "id": "s49",
+         "id": "s50",
          "type": "rect",
          "page": 1,
          "x": 39.6,
@@ -491,11 +502,11 @@
    ]
   },
   {
-   "id": "sec54",
+   "id": "sec55",
    "title": "4 · Phrasierung",
    "categories": [
     {
-     "id": "c53",
+     "id": "c54",
      "name": "Phrasierung",
      "color": "#3949ab",
      "note": "Jeder macht seine fertig",
@@ -504,32 +515,32 @@
    ]
   },
   {
-   "id": "sec59",
+   "id": "sec60",
    "title": "5 · Interpretationsplan",
    "categories": [
     {
-     "id": "c55",
+     "id": "c56",
      "name": "Dynamik",
      "color": "#e53935",
      "note": "",
      "points": []
     },
     {
-     "id": "c56",
+     "id": "c57",
      "name": "Agogik",
      "color": "#fb8c00",
      "note": "",
      "points": []
     },
     {
-     "id": "c57",
+     "id": "c58",
      "name": "Aussprache",
      "color": "#00897b",
      "note": "",
      "points": []
     },
     {
-     "id": "c58",
+     "id": "c59",
      "name": "Charakter",
      "color": "#8e24aa",
      "note": "Stelle 2× wiederholen",
@@ -538,11 +549,11 @@
    ]
   },
   {
-   "id": "sec61",
+   "id": "sec62",
    "title": "6 · Dirigierplan",
    "categories": [
     {
-     "id": "c60",
+     "id": "c61",
      "name": "Dirigierplan",
      "color": "#546e7a",
      "note": "",
@@ -551,17 +562,17 @@
    ]
   },
   {
-   "id": "sec64",
+   "id": "sec65",
    "title": "7 · Probenplanung",
    "categories": [
     {
-     "id": "c63",
+     "id": "c64",
      "name": "Probenplanung",
      "color": "#6d4c41",
      "note": "",
      "points": [
       {
-       "id": "p62",
+       "id": "p63",
        "name": "Probenplan",
        "visible": false,
        "color": null,
@@ -576,11 +587,11 @@
    ]
   },
   {
-   "id": "sec66",
+   "id": "sec67",
    "title": "Vor Ort",
    "categories": [
     {
-     "id": "c65",
+     "id": "c66",
      "name": "Spontan",
      "color": "#ff1744",
      "note": "",

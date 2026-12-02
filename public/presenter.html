@@ -30,7 +30,7 @@
       <hr>
       <div class="help">
         <b>Tastatur</b><br>
-        V Auswahl · R Rechteck · E Ellipse · N Ton · P Stift · A Ausschnitt · H Hand<br>
+        V Auswahl · R Rechteck · E Ellipse · N Ton · T Atem · P Stift · A Ausschnitt · H Hand<br>
         ← / → vorheriges/nächstes System beim Publikum<br>
         B Schwarz · Entf Form löschen · Esc Auswahl aufheben<br>
         Strg+Z / Strg+Umschalt+Z · Mausrad = scrollen, Strg+Mausrad = zoomen
@@ -46,17 +46,22 @@
       <button data-tool="rect" title="Rechteck (R)">▭ Rechteck</button>
       <button data-tool="ellipse" title="Ellipse (E)">◯ Ellipse</button>
       <button data-tool="note" title="Einzelnen Ton einkreisen – klicken (N)">● Ton</button>
+      <button data-tool="breath" title="Atemzeichen setzen – klicken (T)">’ Atem</button>
       <button data-tool="pen" title="Freihand (P)">✎ Stift</button>
       <button data-tool="frame" title="Ausschnitt fürs Publikum aufziehen (A)">⛶ Ausschnitt</button>
       <button data-tool="pan" title="Verschieben (H oder Leertaste halten)">✋</button>
       <span class="sep"></span>
       <label title="Durchmesser beim Ton-Werkzeug (pt)">Ton ⌀ <input id="noteSize" type="number" min="4" max="40" step="1" value="11"></label>
+      <label title="Atemzeichen: Art und Größe (pt)"><select id="breathGlyph"><option value="breath">’ Komma</option><option value="tick">V Häkchen</option><option value="caesura">// Zäsur</option></select>
+        <input id="breathSize" type="number" min="4" max="30" step="1" value="14"></label>
       <label title="Strichstärke Stift (pt)">Stift <input id="penWidth" type="number" min="0.5" max="10" step="0.5" value="2"></label>
       <span class="sep"></span>
       <button id="zoomOut" title="Verkleinern">−</button>
       <button id="zoomIn" title="Vergrößern">+</button>
       <button id="zoomFit" title="Ganze Breite">Breite</button>
       <button id="zoomLive" title="Zum Publikums-Ausschnitt springen">⌖ Live</button>
+      <span class="sep"></span>
+      <span id="scoreJump" class="jump"></span>
       <span class="target" id="targetInfo"></span>
     </div>
     <div id="editor" class="editor"></div>

@@ -1,0 +1,4 @@
+[
+  { "id": "chor", "name": "Chorpartitur", "file": "score.pdf", "map": "scoremap.json" },
+  { "id": "orch", "name": "Orchesterpartitur", "file": "orchester.pdf", "map": "scoremap-orchester.json" }
+]

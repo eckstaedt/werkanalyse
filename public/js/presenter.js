@@ -4,7 +4,7 @@ import { Stage } from './stage.js';
 import { connect, ensureLogin } from './sync.js';
 import {
   uid, newRev, iterPoints, findPoint, findCategory, pointColor, visState, shapeBBox, unionRect, padRect,
-  pageAt, autoViews, measureShapes, measureCam, VOICES,
+  pageAt, columnAt, autoViews, measureShapes, measureCam, VOICES,
 } from './model.js';
 
 const $ = (id) => document.getElementById(id);
@@ -34,7 +34,9 @@ const store = {
 await ensureLogin('presenter');
 const score = await loadScore();
 const L = score.layout;
-const VIEWS_AUTO = autoViews(score.map, L);
+const VIEWS_AUTO = autoViews(score.maps, L);
+const mapById = (id) => score.maps[score.scores.findIndex((s) => s.id === id)] || null;
+const colById = (id) => L.columns.find((c) => c.id === id) || L.columns[0];
 
 // ---------- Zustand ----------
 let doc = { sections: [], views: [] };
@@ -53,12 +55,13 @@ const aspect = () => (audience.size && audience.size.w && audience.size.h ? audi
 // ---------- Stages ----------
 const editor = new Stage($('editor'), score, { hires: true, ghost: opts.ghost, cards: false, animMs: 300, margin: 0.01, onTransform: () => drawUi() });
 const preview = new Stage($('preview'), score, { hires: false, animMs: 400 });
-editor.setTransform(fitWidthTransform(0));
+editor.setTransform(fitColumn(L.columns[0], 0));
 
-function fitWidthTransform(worldY) {
-  const s = editor.vw / (L.width + 16);
-  return { s, tx: 8 * s, ty: -worldY * s + 8 };
+function fitColumn(col, worldY) {
+  const s = editor.vw / (col.w + 16);
+  return { s, tx: -(col.x - 8) * s, ty: -worldY * s + 8 };
 }
+function editorColumn() { const v = editor.viewRect(); return columnAt(L, v.x + v.w / 2); }
 function sizePreview() {
   const outer = $('previewOuter');
   const w = outer.clientWidth;
@@ -122,6 +125,8 @@ function applyLive(animate) {
   preview.setCamera(live.cam, animate);
   preview.setBlackout(live.blackout);
   $('btnBlackout').classList.toggle('active', !!live.blackout);
+  const cs = document.getElementById('camScore');
+  if (cs && live.cam) cs.value = columnAt(L, live.cam.x + live.cam.w / 2).id;
   if (opts.follow) editor.setCamera(Stage.visibleFor(live.cam || pageCam(1), editor.vw / editor.vh), animate);
   syncViewSelect();
   drawUi();
@@ -158,9 +163,8 @@ function renderViewSelect() {
   s.replaceChildren(h('option', { value: '' }, '— Ausschnitt wählen —'));
   const groups = new Map();
   for (const v of VIEWS_AUTO) {
-    const g = 'Seite ' + v.id.match(/\d+/)[0];
-    if (!groups.has(g)) groups.set(g, h('optgroup', { label: g }));
-    groups.get(g).append(h('option', { value: v.id }, v.name.replace(/^Seite \d+ · /, '')));
+    if (!groups.has(v.group)) groups.set(v.group, h('optgroup', { label: v.group }));
+    groups.get(v.group).append(h('option', { value: v.id }, v.name));
   }
   if ((doc.views || []).length) {
     const og = h('optgroup', { label: 'Gemerkt' });
@@ -182,8 +186,10 @@ $('viewSelect').onchange = (e) => {
   setLive({ cam: v.cam });
 };
 function stepSystem(dir) {
-  const systems = VIEWS_AUTO.filter((v) => v.kind === 'system');
   const cam = live.cam || pageCam(1);
+  const col = columnAt(L, cam.x + cam.w / 2);
+  const inCol = VIEWS_AUTO.filter((v) => v.col === col.id);
+  const systems = inCol.some((v) => v.kind === 'system') ? inCol.filter((v) => v.kind === 'system') : inCol;
   const cy = cam.y + cam.h / 2;
   let idx = systems.findIndex((v) => sameCam(v.cam, cam));
   if (idx < 0) {
@@ -201,8 +207,9 @@ $('camMeasures').onclick = showMeasures;
 for (const id of ['camFrom', 'camTo']) $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') showMeasures(); });
 function showMeasures() {
   const a = $('camFrom').value.trim(), b = $('camTo').value.trim() || a;
-  if (!score.map) return toast('Keine Taktkarte für dieses Werk');
-  const cam = measureCam(score.map, L, a, b);
+  const map = mapById($('camScore').value);
+  if (!map) return toast('Keine Taktkarte für diese Partitur');
+  const cam = measureCam(map, L, a, b);
   if (!cam) return toast(`Takt ${a}–${b} nicht gefunden`);
   setLive({ cam });
 }
@@ -285,12 +292,15 @@ function renderDetail(cat, si, ci, p, pi) {
   const upd = (fn) => commit((d) => fn(d.sections[si].categories[ci].points[pi]));
   const from = h('input', { size: 3, placeholder: 'von' }), to = h('input', { size: 3, placeholder: 'bis' });
   const voice = h('select', {}, VOICES.map(([v, n]) => h('option', { value: v }, n)));
+  const scoreSel = scoreSelect(store.get('lastScore', L.columns[0].id));
   voice.value = store.get('lastVoice', 'alle');
   const addMeasures = () => {
     const a = from.value.trim(), b = to.value.trim() || a;
     if (!a) return;
-    if (!score.map) return toast('Keine Taktkarte für dieses Werk');
-    const shapes = measureShapes(score.map, a, b, voice.value);
+    const map = mapById(scoreSel.value);
+    if (!map) return toast('Keine Taktkarte für diese Partitur');
+    store.set('lastScore', scoreSel.value);
+    const shapes = measureShapes(map, a, b, voice.value);
     if (!shapes) return toast(`Takt ${a}–${b} nicht gefunden`);
     store.set('lastVoice', voice.value);
     upd((q) => { q.shapes.push(...shapes); if (opts.autoShow) q.visible = true; });
@@ -305,7 +315,7 @@ function renderDetail(cat, si, ci, p, pi) {
         h('option', { value: 'fill', selected: p.style !== 'outline' }, 'Fläche'),
         h('option', { value: 'outline', selected: p.style === 'outline' }, 'nur Rahmen')),
       h('label', {}, h('input', { type: 'checkbox', checked: p.showLabel, onchange: (e) => upd((q) => { q.showLabel = e.target.checked; }) }), ' Beschriftung')),
-    h('div', { class: 'row' }, h('span', {}, 'Takte'), from, '–', to, voice, h('button', { onclick: addMeasures }, '+ markieren')),
+    h('div', { class: 'row' }, h('span', {}, 'Takte'), scoreSel, from, '–', to, voice, h('button', { onclick: addMeasures }, '+ markieren')),
     h('div', { class: 'row' },
       h('span', { class: 'muted' }, `${p.shapes.length} Form(en)`),
       p.shapes.length ? h('button', { onclick: () => upd((q) => { q.shapes.pop(); }) }, 'Letzte entfernen') : null,
@@ -388,7 +398,7 @@ function selectPoint(id, reveal) {
     if (b) {
       const v = editor.viewRect();
       const inside = b.x >= v.x && b.y >= v.y && b.x + b.w <= v.x + v.w && b.y + b.h <= v.y + v.h;
-      if (!inside) editor.setCamera(padRect(b, 30, Math.min(v.w, L.width + 16), 0), true);
+      if (!inside) editor.setCamera(padRect(b, 30, Math.min(v.w, columnAt(L, b.x + b.w / 2).w + 16), 0), true);
     }
   }
 }
@@ -564,21 +574,30 @@ ed.addEventListener('pointerup', (e) => {
   if (d.mode === 'pen') {
     const pts = draft.pts; draft = null;
     if (pts.length < 2) { drawUi(); return; }
-    const pg = pageAt(L, pts[0][1]);
+    const pg = pageAt(L, pts[0][0], pts[0][1]);
     addShape({ id: uid('s'), type: 'pen', page: pg.n, width: Number($('penWidth').value) || 2, pts: pts.map(([x, y]) => [round(x - pg.x), round(y - pg.y)]) });
     return;
   }
   if (d.mode === 'box') {
     const r = normRect(draft.a, draft.b); const t = draft.tool; draft = null;
+    if (t === 'breath' && !d.moved) {
+      const size = Number($('breathSize').value) || 14;
+      const pg = pageAt(L, d.w.x, d.w.y);
+      const glyph = $('breathGlyph').value;
+      const w = glyph === 'caesura' ? size * 0.9 : size * 0.6;
+      addShape({ id: uid('s'), type: 'symbol', glyph, page: pg.n, x: round(d.w.x - pg.x - w / 2), y: round(d.w.y - pg.y - size / 2), w: round(w), h: size });
+      return;
+    }
+    if (t === 'breath') { drawUi(); return; }
     if (t === 'note' && !d.moved) {
       const size = Number($('noteSize').value) || 11;
-      const pg = pageAt(L, d.w.y);
+      const pg = pageAt(L, d.w.x, d.w.y);
       addShape({ id: uid('s'), type: 'ellipse', page: pg.n, x: round(d.w.x - pg.x - size / 2), y: round(d.w.y - pg.y - size / 2), w: size, h: size });
       return;
     }
     if (r.w < 2 || r.h < 2) { drawUi(); return; }
     if (t === 'frame') { setLive({ cam: r }); setTool('select'); return; }
-    const pg = pageAt(L, r.y + r.h / 2);
+    const pg = pageAt(L, r.x + r.w / 2, r.y + r.h / 2);
     addShape({ id: uid('s'), type: t === 'rect' ? 'rect' : 'ellipse', page: pg.n, x: round(r.x - pg.x), y: round(r.y - pg.y), w: round(r.w), h: round(r.h) });
   }
 });
@@ -603,7 +622,21 @@ function zoomAt(cx, cy, f) {
 const centerZoom = (f) => { const b = ed.getBoundingClientRect(); zoomAt(b.left + b.width / 2, b.top + b.height / 2, f); };
 $('zoomIn').onclick = () => centerZoom(1.3);
 $('zoomOut').onclick = () => centerZoom(1 / 1.3);
-$('zoomFit').onclick = () => { const v = editor.viewRect(); editor.setTransform(fitWidthTransform(v.y + v.h / 2 - editor.vh / 2 / (editor.vw / (L.width + 16)))); };
+$('zoomFit').onclick = () => {
+  const v = editor.viewRect(), col = editorColumn();
+  editor.setTransform(fitColumn(col, v.y + v.h / 2 - editor.vh / 2 / (editor.vw / (col.w + 16))));
+};
+function scoreSelect(value) {
+  const sel = h('select', { title: 'Partitur' }, L.columns.map((c) => h('option', { value: c.id }, c.name.replace('partitur', '').replace('Partitur', '') || c.name)));
+  sel.value = value;
+  return sel;
+}
+// Sprung zwischen den Partituren
+const jump = $('scoreJump');
+for (const c of L.columns) jump.append(h('button', { title: `${c.name} im Editor anzeigen`, onclick: () => editor.setTransform(fitColumn(c, 0)) }, c.name.replace('partitur', '')));
+const camScore = scoreSelect(L.columns[0].id);
+camScore.id = 'camScore';
+$('camFrom').before(camScore);
 $('zoomLive').onclick = () => editor.setCamera(Stage.visibleFor(live.cam || pageCam(1), aspect()), true);
 
 // ---------- Kopfzeile ----------
@@ -654,7 +687,7 @@ addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && !inField) { e.preventDefault(); redo(); return; }
   if (inField || e.ctrlKey || e.metaKey || e.altKey) return;
-  const map = { v: 'select', r: 'rect', e: 'ellipse', n: 'note', p: 'pen', a: 'frame', h: 'pan' };
+  const map = { v: 'select', r: 'rect', e: 'ellipse', n: 'note', t: 'breath', p: 'pen', a: 'frame', h: 'pan' };
   const k = e.key.toLowerCase();
   if (map[k]) { setTool(map[k]); return; }
   if (k === 'b') { setLive({ blackout: !live.blackout }); return; }

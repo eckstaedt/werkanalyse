@@ -4,6 +4,15 @@ import { iterPoints, pointColor, shapeBBox, fitToAspect, unionRect } from './mod
 
 const SVGNS = 'http://www.w3.org/2000/svg';
 const svg = (tag, attrs = {}) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+// Musikalische Zeichen im Einheitsquadrat (0..1)
+export const GLYPHS = {
+  // Atemzeichen (Komma)
+  breath: 'M0.56 0C0.82 0 0.95 0.22 0.9 0.48C0.84 0.78 0.58 0.98 0.3 1.06L0.26 0.97C0.46 0.88 0.6 0.74 0.64 0.56C0.6 0.6 0.53 0.62 0.46 0.62C0.3 0.62 0.2 0.5 0.2 0.33C0.2 0.14 0.35 0 0.56 0Z',
+  // Zäsur (//)
+  caesura: 'M0.08 1L0.4 0L0.52 0L0.2 1ZM0.48 1L0.8 0L0.92 0L0.6 1Z',
+  // Atemzeichen als Häkchen (V)
+  tick: 'M0.05 0.1L0.18 0.05L0.5 0.82L0.82 0.05L0.95 0.1L0.56 1L0.44 1Z',
+};
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export class Stage {
@@ -23,9 +32,17 @@ export class Stage {
     this.base.style.width = L.width + 'px'; this.base.style.height = L.height + 'px';
     for (const pg of L.pages) {
       const img = document.createElement('img');
-      img.src = score.images[pg.n - 1]; img.className = 'page'; img.draggable = false;
+      img.className = 'page'; img.draggable = false;
+      Promise.resolve(score.images[pg.n - 1]).then((u) => { img.src = u; });
       Object.assign(img.style, { left: pg.x + 'px', top: pg.y + 'px', width: pg.w + 'px', height: pg.h + 'px' });
       this.base.appendChild(img);
+    }
+    for (const col of L.columns || []) {
+      if ((L.columns || []).length < 2) break;
+      const t = document.createElement('div');
+      t.className = 'col-title'; t.textContent = col.name;
+      Object.assign(t.style, { left: col.x + 'px', top: '-30px', width: col.w + 'px' });
+      this.base.appendChild(t);
     }
     this.hiresLayer = this.mk('div', 'hires');
     this.over = this.mk('div', 'world over');
@@ -175,6 +192,9 @@ export class Stage {
           e = svg('rect', { x: pg.x + sh.x, y: pg.y + sh.y, width: sh.w, height: sh.h, rx: Math.min(3, sh.w / 4), fill, class: 'shape' });
         } else if (sh.type === 'ellipse') {
           e = svg('ellipse', { cx: pg.x + sh.x + sh.w / 2, cy: pg.y + sh.y + sh.h / 2, rx: sh.w / 2, ry: sh.h / 2, fill, class: 'shape' });
+        } else if (sh.type === 'symbol') {
+          e = svg('path', { d: GLYPHS[sh.glyph] || GLYPHS.breath, class: 'symbol', fill: color,
+            transform: `translate(${pg.x + sh.x} ${pg.y + sh.y}) scale(${sh.w} ${sh.h})` });
         } else if (sh.type === 'pen') {
           e = svg('polyline', { points: sh.pts.map(([x, y]) => `${pg.x + x},${pg.y + y}`).join(' '), class: 'pen', 'stroke-width': sh.width || 2 });
         }

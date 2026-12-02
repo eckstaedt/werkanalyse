@@ -1,0 +1,39 @@
+# Automatisches Deployment auf die VPS bei jedem Push.
+# Benötigte Repository-Secrets (Settings → Secrets and variables → Actions):
+#   VPS_HOST         Hostname oder IP der VPS
+#   VPS_USER         SSH-Benutzer (z. B. deploy)
+#   VPS_SSH_KEY      privater ed25519-Schlüssel (öffentlicher Teil mit command=... in authorized_keys, siehe README)
+#   VPS_KNOWN_HOSTS  Ausgabe von: ssh-keyscan -t ed25519 <VPS_HOST>
+name: Deploy VPS
+
+on:
+  push:
+    branches: [main, claude/wonderful-feynman-ds2kvd]
+    paths-ignore: ['README.md', 'tools/**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Syntax prüfen
+        uses: actions/checkout@v4
+      - run: node --check server.js && for f in public/js/*.js; do node --check "$f"; done
+
+      - name: Auf der VPS deployen
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # Der Schlüssel ist auf der VPS an das Deploy-Skript gebunden (command=...), der Befehl hier wird ignoriert.
+          ssh -o BatchMode=yes "$USER@$HOST" deploy

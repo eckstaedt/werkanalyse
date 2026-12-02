@@ -1,0 +1,30 @@
+#!/bin/sh
+# Wird von der GitHub Action per SSH aufgerufen (über einen eingeschränkten Schlüssel + sudo).
+# Installation auf der VPS: siehe README, Abschnitt "Automatisches Deployment".
+set -eu
+REPO_DIR="${REPO_DIR:-/opt/stack/werkanalyse}"
+LOCK=/tmp/werkanalyse-deploy.lock
+
+exec 9>"$LOCK"
+flock 9
+
+cd "$REPO_DIR"
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+echo "==> Hole neuesten Stand von $BRANCH"
+git fetch --quiet origin "$BRANCH"
+git reset --hard "origin/$BRANCH"
+git log -1 --format='==> Commit %h: %s'
+
+echo "==> Baue und starte Container"
+docker compose up -d --build --remove-orphans
+docker image prune -f >/dev/null
+
+echo "==> Warte auf Health-Check"
+for i in $(seq 1 30); do
+  status="$(docker inspect -f '{{.State.Health.Status}}' werkanalyse 2>/dev/null || echo unknown)"
+  [ "$status" = healthy ] && { echo "==> Fertig: werkanalyse ist healthy"; exit 0; }
+  sleep 2
+done
+echo "!! Container ist nicht healthy geworden (Status: $status)"
+docker compose logs --tail 50 werkanalyse
+exit 1

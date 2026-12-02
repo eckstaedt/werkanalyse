@@ -78,15 +78,16 @@ for s in p1:
     (a0, a1), (b0, b1) = s["staves"]
     lyrics_page1.append({"id": nid("s"), "type": "rect", "page": 1, "x": 39.6, "y": a1 + 14, "w": 526.7, "h": b0 - a1 - 22})
 
-OFFB = ("1 Und ich sah einen neuen Himmel und eine neue Erde; denn der erste Himmel und die erste Erde verging, "
-        "und das Meer ist nicht mehr.\n"
-        "2 Und ich, Johannes, sah die heilige Stadt, das neue Jerusalem, von Gott aus dem Himmel herabfahren, "
-        "bereitet als eine geschmückte Braut ihrem Manne.\n"
-        "3 Und hörte eine große Stimme von dem Stuhl, die sprach: Siehe da, die Hütte Gottes bei den Menschen! "
-        "Und er wird bei ihnen wohnen, und sie werden sein Volk sein, und er selbst, Gott mit ihnen, wird ihr Gott sein;\n"
-        "4 und Gott wird abwischen alle Tränen von ihren Augen, und der Tod wird nicht mehr sein, "
-        "noch Leid noch Geschrei noch Schmerz wird mehr sein; denn das Erste ist vergangen.\n"
-        "— Offenbarung 21,1–4 (Luther 1912)")
+# Schlachter 2000 – vor der Präsentation bitte mit der gedruckten Bibel gegenprüfen
+OFFB = ("1 Und ich sah einen neuen Himmel und eine neue Erde; denn der erste Himmel und die erste Erde sind vergangen, "
+        "und das Meer gibt es nicht mehr.\n"
+        "2 Und ich, Johannes, sah die heilige Stadt, das neue Jerusalem, von Gott aus dem Himmel herabsteigen, "
+        "zubereitet wie eine für ihren Bräutigam geschmückte Braut.\n"
+        "3 Und ich hörte eine laute Stimme aus dem Himmel sagen: Siehe, das Zelt Gottes bei den Menschen! "
+        "Und er wird bei ihnen wohnen, und sie werden sein Volk sein, und Gott selbst wird bei ihnen sein, ihr Gott.\n"
+        "4 Und Gott wird abwischen alle Tränen von ihren Augen, und der Tod wird nicht mehr sein, "
+        "weder Leid noch Geschrei noch Schmerz wird mehr sein; denn das Erste ist vergangen.\n"
+        "— Offenbarung 21,1–4 (Schlachter 2000)")
 
 sys1 = p1[0]["staves"]
 p3s1 = MAP["pages"][2]["systems"][0]["staves"]
@@ -119,8 +120,10 @@ doc = {
                 point("Alle T. 9–15", measure_rects(9, 15, "alle"), style="outline"),
                 point("T. 16", measure_rects(16, 16, "alle"), style="outline"),
                 point("T. 28–32", measure_rects(28, 32, "alle"), style="outline"),
-            ]),
-            cat("Orchesterpartitur – besondere Stellen", "#5e35b1", []),
+                point("Atemzeichen", [], note="Mit dem Werkzeug ’ Atem (Taste T) setzen"),
+            ], note="Stellen komplett markiert – Atemzeichen vor Ort setzen"),
+            cat("Orchesterpartitur – besondere Stellen", "#5e35b1", [],
+                note="Orchesterpartitur rechts neben der Chorpartitur; eigene Taktzählung (T. 1–92, mit Vorspiel)"),
             cat("Harmonische Analyse", "#c0ca33", [point("Takt 14", measure_rects(14, 14, "alle"))]),
         ]),
         section("4 · Phrasierung", [

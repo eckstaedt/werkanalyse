@@ -9,21 +9,42 @@ export function newRev() {
   return Date.now() * 1000 + newRev.seq;
 }
 
-// Seiten untereinander anordnen
-export function layoutPages(sizes) {
-  let y = 0;
-  const pages = sizes.map((s, i) => {
-    const p = { n: i + 1, w: s.w, h: s.h, x: 0, y };
-    y += s.h + GAP;
-    return p;
-  });
-  const width = Math.max(...sizes.map((s) => s.w));
-  return { pages, width, height: y - GAP };
+export const COLGAP = 160; // Abstand zwischen den Partituren (Spalten)
+
+// Partituren als Spalten nebeneinander, Seiten jeweils untereinander.
+// columns: [{ id, name, sizes: [{w, h}] }]  ->  Seiten werden global durchnummeriert (1..N)
+export function layoutColumns(columns) {
+  const pages = [], cols = [];
+  let x = 0, height = 0;
+  for (const c of columns) {
+    let y = 0;
+    const w = Math.max(...c.sizes.map((s) => s.w));
+    const first = pages.length + 1;
+    for (const s of c.sizes) {
+      pages.push({ n: pages.length + 1, col: cols.length, w: s.w, h: s.h, x, y });
+      y += s.h + GAP;
+    }
+    cols.push({ id: c.id, name: c.name, x, w, h: y - GAP, first, count: c.sizes.length });
+    height = Math.max(height, y - GAP);
+    x += w + COLGAP;
+  }
+  return { pages, columns: cols, width: x - COLGAP, height };
 }
 
-export function pageAt(layout, gy) {
-  for (const p of layout.pages) if (gy < p.y + p.h + GAP / 2) return p;
-  return layout.pages[layout.pages.length - 1];
+export function columnAt(layout, gx) {
+  let best = layout.columns[0], bd = Infinity;
+  for (const c of layout.columns) {
+    const d = gx < c.x ? c.x - gx : gx > c.x + c.w ? gx - c.x - c.w : 0;
+    if (d < bd) { bd = d; best = c; }
+  }
+  return best;
+}
+
+export function pageAt(layout, gx, gy) {
+  const col = columnAt(layout, gx);
+  const pages = layout.pages.slice(col.first - 1, col.first - 1 + col.count);
+  for (const p of pages) if (gy < p.y + p.h + GAP / 2) return p;
+  return pages[pages.length - 1];
 }
 
 export function shapeBBox(shape, layout) {
@@ -86,6 +107,13 @@ export function visState(points) {
 }
 
 // ---------- Taktkarte ----------
+// smap = { id, pages: [{ page (global), systems }], byPage: Map }
+export function prepareMap(raw, firstPage, id) {
+  if (!raw) return null;
+  const pages = raw.pages.map((p) => ({ ...p, page: p.page + firstPage - 1 }));
+  return { id, pages, byPage: new Map(pages.map((p) => [p.page, p])) };
+}
+
 export function measureOrder(map) {
   const out = [];
   if (!map) return out;
@@ -103,10 +131,11 @@ export function voiceBand(system, voice) {
   const full = (i) => [st[i][0] - pad, st[i][1] + pad];
   const upper = (i) => [st[i][0] - pad, (st[i][0] + st[i][1]) / 2 + 3];
   const lower = (i) => [(st[i][0] + st[i][1]) / 2 - 3, st[i][1] + pad];
-  if (voice === 'alle') return [st[0][0] - 16, st[st.length - 1][1] + 16];
+  if (voice === 'alle' || st.length > 3) return [st[0][0] - 16, st[st.length - 1][1] + 16];
   if (st.length === 2) return { S: upper(0), A: lower(0), T: upper(1), B: lower(1), SA: full(0), TB: full(1) }[voice];
   return { S: full(0), A: full(1), T: upper(2), B: lower(2), SA: [st[0][0] - pad, st[1][1] + pad], TB: full(2) }[voice];
 }
+const sysOf = (map, g) => map.byPage.get(g.page).systems[g.si];
 
 // Takte "a" bis "b" -> Liste {page, si, x0, x1}
 export function measureSpan(map, a, b) {
@@ -126,42 +155,48 @@ export function measureSpan(map, a, b) {
 }
 
 export function measureShapes(map, a, b, voice) {
-  const span = measureSpan(map, a, b);
+  const span = map && measureSpan(map, a, b);
   if (!span) return null;
   return span.map((g) => {
-    const [y0, y1] = voiceBand(map.pages[g.page - 1].systems[g.si], voice);
+    const [y0, y1] = voiceBand(sysOf(map, g), voice);
     return { id: uid('s'), type: 'rect', page: g.page, x: g.x0, y: y0, w: g.x1 - g.x0, h: y1 - y0 };
   });
 }
 
 export function measureCam(map, layout, a, b) {
-  const span = measureSpan(map, a, b);
+  const span = map && measureSpan(map, a, b);
   if (!span) return null;
   const rects = span.map((g) => {
-    const s = map.pages[g.page - 1].systems[g.si];
-    const [y0, y1] = voiceBand(s, 'alle');
+    const [y0, y1] = voiceBand(sysOf(map, g), 'alle');
     const pg = layout.pages[g.page - 1];
     return { x: pg.x + g.x0, y: pg.y + y0 - 8, w: g.x1 - g.x0, h: y1 - y0 + 24 };
   });
   return padRect(unionRect(rects), 10);
 }
 
-// Vordefinierte Ausschnitte: ganze Seiten und einzelne Systeme
-export function autoViews(map, layout) {
+// Vordefinierte Ausschnitte: ganze Seiten und (bei mehreren Systemen pro Seite) einzelne Systeme
+export function autoViews(maps, layout) {
   const views = [];
-  for (const pg of layout.pages) {
-    views.push({ id: 'page' + pg.n, name: `Seite ${pg.n} (ganz)`, cam: { x: pg.x, y: pg.y, w: pg.w, h: pg.h }, kind: 'page' });
-    const mp = map && map.pages[pg.n - 1];
-    if (!mp) continue;
-    mp.systems.forEach((s, si) => {
-      const ms = s.measures;
-      const first = ms[0].n, last = ms[ms.length - 1].n;
-      const [y0, y1] = voiceBand(s, 'alle');
-      views.push({
-        id: `sys${pg.n}_${si}`, name: `Seite ${pg.n} · System ${si + 1} (T. ${first}–${last})`, kind: 'system',
-        cam: padRect({ x: pg.x + ms[0].x0, y: pg.y + y0 - 10, w: ms[ms.length - 1].x1 - ms[0].x0, h: y1 - y0 + 30 }, 8),
+  layout.columns.forEach((col, ci) => {
+    const map = maps[ci];
+    for (let n = col.first; n < col.first + col.count; n++) {
+      const pg = layout.pages[n - 1];
+      const local = n - col.first + 1;
+      const mp = map && map.byPage.get(n);
+      const ms = mp ? mp.systems.flatMap((s) => s.measures) : [];
+      const range = ms.length ? ` (T. ${ms[0].n}–${ms[ms.length - 1].n})` : '';
+      views.push({ id: `${col.id}-p${local}`, group: `${col.name} · Seite ${local}`, name: `Seite ${local} ganz${range}`, cam: { x: pg.x, y: pg.y, w: pg.w, h: pg.h }, kind: 'page', col: col.id });
+      if (!mp || mp.systems.length < 2) continue;
+      mp.systems.forEach((s, si) => {
+        const m = s.measures;
+        const [y0, y1] = voiceBand(s, 'alle');
+        views.push({
+          id: `${col.id}-p${local}-s${si + 1}`, group: `${col.name} · Seite ${local}`, kind: 'system', col: col.id,
+          name: `System ${si + 1} (T. ${m[0].n}–${m[m.length - 1].n})`,
+          cam: padRect({ x: pg.x + m[0].x0, y: pg.y + y0 - 10, w: m[m.length - 1].x1 - m[0].x0, h: y1 - y0 + 30 }, 8),
+        });
       });
-    });
-  }
+    }
+  });
   return views;
 }

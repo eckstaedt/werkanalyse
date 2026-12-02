@@ -33,6 +33,9 @@ function dataOrSeed(name) {
   return fs.existsSync(p) ? p : path.join(SEED_DIR, name);
 }
 
+// Partituren (Reihenfolge = Spalten nebeneinander). Eigene Liste in DATA_DIR/scores.json möglich.
+const SCORES = JSON.parse(fs.readFileSync(dataOrSeed('scores.json'), 'utf8'));
+
 // ---------- Zustand ----------
 let doc = JSON.parse(fs.readFileSync(projectFile, 'utf8'));
 let live = { rev: 0, cam: null, blackout: false };
@@ -152,8 +155,18 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/logout' && req.method === 'POST') return json(res, 200, { ok: true }, { 'Set-Cookie': cookieHeader('', 0) });
 
-    if (p === '/score.pdf') return r.viewer ? sendFile(res, dataOrSeed('score.pdf')) : send(res, 401, 'Bitte anmelden');
-    if (p === '/api/scoremap') return r.viewer ? sendFile(res, dataOrSeed('scoremap.json')) : send(res, 401, 'Bitte anmelden');
+    if (p === '/api/scores') return r.viewer ? json(res, 200, SCORES.map(({ id, name }) => ({ id, name }))) : send(res, 401, 'Bitte anmelden');
+    let m;
+    if ((m = p.match(/^\/scores\/([a-z0-9_-]+)\.pdf$/))) {
+      const sc = SCORES.find((x) => x.id === m[1]);
+      if (!sc) return send(res, 404, 'Nicht gefunden');
+      return r.viewer ? sendFile(res, dataOrSeed(sc.file)) : send(res, 401, 'Bitte anmelden');
+    }
+    if ((m = p.match(/^\/api\/scoremap\/([a-z0-9_-]+)$/))) {
+      const sc = SCORES.find((x) => x.id === m[1]);
+      if (!sc || !sc.map) return send(res, 404, 'Nicht gefunden');
+      return r.viewer ? sendFile(res, dataOrSeed(sc.map)) : send(res, 401, 'Bitte anmelden');
+    }
     if (p === '/api/project' && req.method === 'GET') {
       if (!r.viewer) return send(res, 401, 'Bitte anmelden');
       const dl = url.searchParams.has('download');
