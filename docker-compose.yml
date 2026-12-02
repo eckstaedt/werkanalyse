@@ -13,11 +13,11 @@ services:
       - proxy
     labels:
       - traefik.enable=true
-      - traefik.docker.network=${TRAEFIK_NETWORK:-traefik}
+      - traefik.docker.network=${TRAEFIK_NETWORK:-proxy}
       - traefik.http.routers.werkanalyse.rule=Host(`${DOMAIN:?DOMAIN in .env setzen}`)
       - traefik.http.routers.werkanalyse.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
       - traefik.http.routers.werkanalyse.tls=true
-      - traefik.http.routers.werkanalyse.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      - traefik.http.routers.werkanalyse.tls.certresolver=${TRAEFIK_CERTRESOLVER:-le}
       - traefik.http.services.werkanalyse.loadbalancer.server.port=3000
 
 volumes:
@@ -26,4 +26,4 @@ volumes:
 networks:
   proxy:
     external: true
-    name: ${TRAEFIK_NETWORK:-traefik}
+    name: ${TRAEFIK_NETWORK:-proxy}

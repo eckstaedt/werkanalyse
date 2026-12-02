@@ -64,27 +64,49 @@ Das Publikumsfenster lässt sich auch auf einem zweiten Gerät öffnen (z. B. Re
 Alle Änderungen kommen dort sofort an. Fällt das Internet kurz aus, bleiben Redner- und Publikumsfenster
 **auf demselben Laptop** trotzdem synchron. Änderungen werden nachgereicht, sobald die Verbindung zurück ist.
 
-## Deployment auf der VPS (Docker + Traefik + Let's Encrypt)
+## Deployment auf der VPS (Netcup, Traefik-Netz `proxy`, Certresolver `le`)
+
+Die Traefik-Werte sind in `.env.example` und `docker-compose.yml` schon voreingestellt
+(Netz `proxy`, Entrypoint `websecure`, Certresolver `le`, wie beim Attendix-Stack).
+
+**1. DNS bei Strato:** A-Record der gewünschten Subdomain (Vorschlag `werk.attendix.de`) → IP der VPS.
+
+**2. Auf der VPS** (als root oder mit sudo):
 
 ```bash
-git clone <repo> werkanalyse && cd werkanalyse
+mkdir -p /opt/stack && cd /opt/stack
+git clone -b claude/wonderful-feynman-ds2kvd https://github.com/eckstaedt/werkanalyse.git werkanalyse
+cd werkanalyse
 cp .env.example .env
-nano .env            # DOMAIN, PRESENTER_PASSWORD und die Traefik-Werte eintragen
+read -rsp "Redner-Passwort: " PW; echo
+sed -i "s|^PRESENTER_PASSWORD=.*|PRESENTER_PASSWORD=$PW|" .env; unset PW
+nano .env            # DOMAIN prüfen, optional VIEW_PASSWORD
 docker compose up -d --build
+docker compose ps                     # Status "healthy"
+docker compose logs -f werkanalyse    # Ctrl+C zum Beenden
 ```
 
-Vorher muss ein DNS-Eintrag (A-Record) der Domain auf die VPS zeigen.
+Das Repo ist privat. Für `git clone` braucht die VPS deshalb Zugriff, z. B. einen Deploy-Key
+(`ssh-keygen -t ed25519 -f ~/.ssh/werkanalyse`, öffentlichen Teil in GitHub unter
+*Settings → Deploy keys* eintragen, dann `git clone git@github.com:eckstaedt/werkanalyse.git`).
 
-### Traefik-Werte herausfinden
+**3. Test:**
 
 ```bash
-docker network ls                         # Netzwerk, in dem Traefik hängt  -> TRAEFIK_NETWORK
-docker inspect traefik | grep -iE "entrypoints|certresolver|acme"
-                                          # Name des HTTPS-Entrypoints      -> TRAEFIK_ENTRYPOINT (oft "websecure" oder "https")
-                                          # Name des Cert-Resolvers          -> TRAEFIK_CERTRESOLVER (oft "letsencrypt" oder "le")
+curl -s https://werk.attendix.de/healthz          # -> ok
 ```
 
-WebSockets laufen bei Traefik ohne weitere Konfiguration.
+Danach im Browser `https://werk.attendix.de/presenter` öffnen. Das erste Zertifikat kann ein paar Sekunden dauern.
+
+Die Werte für andere Server findest du so heraus:
+
+```bash
+docker network ls                                       # Traefik-Netz
+docker inspect traefik | grep -iE "entrypoints|certresolver"
+```
+
+Das Tool braucht etwa 40 MB RAM und kommt n8n, Gramps und Attendix nicht in die Quere
+(eigener Router-Name `werkanalyse`, eigenes Volume).
 
 ### Daten und Sicherung
 
