@@ -1,6 +1,6 @@
 # Werkanalyse – Partitur live präsentieren
 
-Kleines Web-Tool, um ein Chorwerk („41. Ich sah einen neuen Himmel“, Julian Dahlöf) vor Publikum zu zeigen.
+Kleines Web-Tool, um ein Chorwerk („21. Ich sah einen neuen Himmel“, Julius Dahlöf) vor Publikum zu zeigen.
 Chorpartitur und Orchesterpartitur liegen nebeneinander. Der Ausschnitt fürs Publikum kann in beiden liegen.
 Markierungen in verschiedenen Farben lassen sich einzeln, pro Farbe oder pro Abschnitt ein- und ausblenden.
 Die Redner-Ansicht steuert, was das Publikum sieht.

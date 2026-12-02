@@ -736,3 +736,11 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('keyup', (e) => { if (e.key === ' ') { spaceDown = false; ed.classList.remove('panning'); } });
 ed.addEventListener('contextmenu', (e) => e.preventDefault());
+
+// Titel per Klick umbenennen
+$('docTitle').title = 'Klicken zum Umbenennen';
+$('docTitle').style.cursor = 'pointer';
+$('docTitle').onclick = () => {
+  const t = prompt('Titel des Werks:', doc.title || '');
+  if (t) commit((d) => { d.title = t; });
+};

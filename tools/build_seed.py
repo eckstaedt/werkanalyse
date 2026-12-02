@@ -94,11 +94,11 @@ p3s1 = MAP["pages"][2]["systems"][0]["staves"]
 
 doc = {
     "version": 1,
-    "title": "41. Ich sah einen neuen Himmel",
+    "title": "21. Ich sah einen neuen Himmel",
     "sections": [
         section("1 · Ersteindruck", [
             cat("Titel", "#e53935", [point("Titel", [rect(1, 148.3, 43.2, 446.8, 58.0)])]),
-            cat("Komponist", "#fb8c00", [point("Julian Dahlöf", [rect(1, 507.6, 82.1, 567.4, 89.3)])]),
+            cat("Komponist", "#fb8c00", [point("Julius Dahlöf", [rect(1, 507.6, 82.1, 567.4, 89.3)])]),
             cat("Text", "#fdd835", [point("Liedtext (Offb 21)", lyrics_page1, style="outline")]),
             cat("Tonart", "#8e24aa", [
                 point("C-Dur · 4/4 · Andante", [rect(1, 38, sys1[0][0] - 26, 72, sys1[1][1] + 6)]),
