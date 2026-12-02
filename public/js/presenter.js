@@ -516,7 +516,7 @@ ed.addEventListener('pointerdown', (e) => {
     if (hit) {
       sel = { point: hit.point.id, shape: hit.shape.id };
       renderAll();
-      drag = { mode: 'move', orig: JSON.stringify(doc), ...start };
+      drag = { mode: 'move', orig: JSON.stringify(doc), pointId: hit.point.id, ...start };
       return;
     }
     drag = { mode: 'pan', clickEmpty: true, ...start };
@@ -530,7 +530,7 @@ ed.addEventListener('pointerdown', (e) => {
 ed.addEventListener('pointermove', (e) => {
   if (!drag) return;
   const w = editor.toWorld(e.clientX, e.clientY);
-  const moved = Math.hypot(e.clientX - drag.cx, e.clientY - drag.cy) > 3;
+  const moved = Math.hypot(e.clientX - drag.cx, e.clientY - drag.cy) > (e.pointerType === 'mouse' ? 3 : 10);
   drag.moved = drag.moved || moved;
   if (drag.mode === 'pan') {
     editor.setTransform({ s: drag.t.s, tx: drag.t.tx + (e.clientX - drag.cx), ty: drag.t.ty + (e.clientY - drag.cy) }, true);
@@ -566,6 +566,7 @@ ed.addEventListener('pointerup', (e) => {
     if (d.clickEmpty && !d.moved && (sel.shape || sel.point)) { sel = { point: sel.point, shape: null }; renderAll(); }
     return;
   }
+  if (d.mode === 'move' && !d.moved) { tapMark(d.pointId); return; }
   if ((d.mode === 'move' || d.mode === 'resize') && d.dirty) {
     const after = doc; doc = JSON.parse(d.orig);
     commit((x) => { Object.assign(x, after); });
@@ -601,6 +602,17 @@ ed.addEventListener('pointerup', (e) => {
     addShape({ id: uid('s'), type: t === 'rect' ? 'rect' : 'ellipse', page: pg.n, x: round(r.x - pg.x), y: round(r.y - pg.y), w: round(r.w), h: round(r.h) });
   }
 });
+// Tippen auf eine Markierung: ausgeblendet -> einblenden. Doppeltippen: Publikum zoomt auf die Markierung.
+let lastTap = { id: null, t: 0 };
+function tapMark(pointId) {
+  const now = performance.now();
+  const dbl = lastTap.id === pointId && now - lastTap.t < 400;
+  lastTap = dbl ? { id: null, t: 0 } : { id: pointId, t: now };
+  const it = findPoint(doc, pointId);
+  if (!it) return;
+  if (dbl) { zoomToPoint(it.point, true); toast(`Publikum zoomt auf „${it.point.name}“`); return; }
+  if (!it.point.visible) { commit((d) => { findPoint(d, pointId).point.visible = true; }); toast(`„${it.point.name}“ eingeblendet`); }
+}
 const round = (v) => Math.round(v * 100) / 100;
 
 ed.addEventListener('wheel', (e) => {
