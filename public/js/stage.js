@@ -13,6 +13,14 @@ export const GLYPHS = {
   // Atemzeichen als Häkchen (V)
   tick: 'M0.05 0.1L0.18 0.05L0.5 0.82L0.82 0.05L0.95 0.1L0.56 1L0.44 1Z',
 };
+// Anker der Beschriftung: erste Form in Leserichtung (Seite, dann Zeile von oben, dann von links)
+function firstInReadingOrder(boxes) {
+  const page = Math.min(...boxes.map((b) => b.page));
+  const onPage = boxes.filter((b) => b.page === page);
+  const top = onPage.reduce((a, b) => (b.y < a.y ? b : a));
+  const row = onPage.filter((b) => b.y < top.y + top.h && b.y + b.h > top.y);
+  return row.reduce((a, b) => (b.x < a.x ? b : a));
+}
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export class Stage {
@@ -114,6 +122,10 @@ export class Stage {
       clearTimeout(this.hiresTimer);
       this.hiresTimer = setTimeout(() => this.renderHires(), moving ? 250 : 120);
     }
+    if (this.opts.labels) {
+      clearTimeout(this.labelTimer);
+      this.labelTimer = setTimeout(() => this.layoutLabels(), moving ? 200 : 0);
+    }
     if (this.opts.onTransform) this.opts.onTransform(this.t);
   }
   // sichtbarer Bereich in Weltkoordinaten
@@ -205,7 +217,7 @@ export class Stage {
       }
       this.marks.appendChild(g);
       if (this.opts.labels && point.showLabel && point.shapes.length && point.name) {
-        const b = unionRect(point.shapes.filter((s) => s.page === point.shapes[0].page).map((s) => shapeBBox(s, L)));
+        const b = firstInReadingOrder(point.shapes.map((sh) => ({ page: sh.page, ...shapeBBox(sh, L) })));
         const wrap = document.createElement('div');
         wrap.className = 'label-anchor' + (ghost ? ' ghost' : '');
         Object.assign(wrap.style, { left: b.x + 'px', top: b.y + 'px' });
@@ -217,6 +229,27 @@ export class Stage {
       if (this.opts.cards && point.visible && point.text && point.text.trim()) cards.push({ point, color });
     }
     this.renderCards(cards);
+    this.layoutLabels();
+  }
+
+  // Beschriftungen, die sich auf dem Bildschirm überdecken, nach oben stapeln
+  layoutLabels() {
+    const items = [...this.labels.querySelectorAll('.label')];
+    for (const el of items) el.style.transform = '';
+    const boxes = items.map((el) => ({ el, r: el.getBoundingClientRect() })).filter((x) => x.r.width);
+    boxes.sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left);
+    const placed = [];
+    for (const b of boxes) {
+      let dy = 0;
+      for (let guard = 0; guard < 8; guard++) {
+        const top = b.r.top - dy, bottom = b.r.bottom - dy;
+        const hit = placed.find((p) => b.r.left < p.right && b.r.right > p.left && top < p.bottom && bottom > p.top);
+        if (!hit) break;
+        dy = b.r.bottom - hit.top + 2;
+      }
+      if (dy) b.el.style.transform = `translateY(${-dy}px)`;
+      placed.push({ left: b.r.left, right: b.r.right, top: b.r.top - dy, bottom: b.r.bottom - dy });
+    }
   }
 
   renderCards(cards) {
