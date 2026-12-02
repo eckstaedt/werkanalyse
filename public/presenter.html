@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkanalyse – Redner</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="presenter">
+<header class="topbar">
+  <div class="brand"><span id="docTitle">Werkanalyse</span></div>
+  <div class="status"><span id="conn" class="dot"></span><span id="connText">verbinde…</span> · <span id="audText">Publikum: 0</span></div>
+  <div class="spacer"></div>
+  <button id="btnOpenView" title="Publikumsfenster öffnen (auf den Beamer ziehen, dort F für Vollbild)">Publikumsfenster ↗</button>
+  <button id="btnBlackout" title="Bildschirm schwarz (B)">Schwarz (B)</button>
+  <button id="btnHideAll" title="Alle Markierungen beim Publikum ausblenden">Alles aus</button>
+  <button id="btnUndo" title="Rückgängig (Strg+Z)">↶</button>
+  <button id="btnRedo" title="Wiederholen (Strg+Umschalt+Z)">↷</button>
+  <details class="menu">
+    <summary>⋯</summary>
+    <div class="menu-body">
+      <label><input type="checkbox" id="optGhost" checked> Ausgeblendete im Editor blass zeigen</label>
+      <label><input type="checkbox" id="optAutoShow" checked> Neue Zeichnungen sofort zeigen</label>
+      <label><input type="checkbox" id="optFollow"> Editor folgt dem Publikums-Ausschnitt</label>
+      <hr>
+      <a href="/api/project?download" download>Projekt exportieren (.json)</a>
+      <label class="filebtn">Projekt importieren…<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+      <button id="btnDelView">Gemerkten Ausschnitt löschen…</button>
+      <button id="btnReset" class="danger">Auf Vorbereitung zurücksetzen…</button>
+      <hr>
+      <div class="help">
+        <b>Tastatur</b><br>
+        V Auswahl · R Rechteck · E Ellipse · N Ton · P Stift · A Ausschnitt · H Hand<br>
+        ← / → vorheriges/nächstes System beim Publikum<br>
+        B Schwarz · Entf Form löschen · Esc Auswahl aufheben<br>
+        Strg+Z / Strg+Umschalt+Z · Mausrad = scrollen, Strg+Mausrad = zoomen
+      </div>
+    </div>
+  </details>
+</header>
+
+<main class="layout">
+  <section class="editor-wrap">
+    <div class="toolbar" id="toolbar">
+      <button data-tool="select" title="Auswählen / verschieben (V)">↖ Auswahl</button>
+      <button data-tool="rect" title="Rechteck (R)">▭ Rechteck</button>
+      <button data-tool="ellipse" title="Ellipse (E)">◯ Ellipse</button>
+      <button data-tool="note" title="Einzelnen Ton einkreisen – klicken (N)">● Ton</button>
+      <button data-tool="pen" title="Freihand (P)">✎ Stift</button>
+      <button data-tool="frame" title="Ausschnitt fürs Publikum aufziehen (A)">⛶ Ausschnitt</button>
+      <button data-tool="pan" title="Verschieben (H oder Leertaste halten)">✋</button>
+      <span class="sep"></span>
+      <label title="Durchmesser beim Ton-Werkzeug (pt)">Ton ⌀ <input id="noteSize" type="number" min="4" max="40" step="1" value="11"></label>
+      <label title="Strichstärke Stift (pt)">Stift <input id="penWidth" type="number" min="0.5" max="10" step="0.5" value="2"></label>
+      <span class="sep"></span>
+      <button id="zoomOut" title="Verkleinern">−</button>
+      <button id="zoomIn" title="Vergrößern">+</button>
+      <button id="zoomFit" title="Ganze Breite">Breite</button>
+      <button id="zoomLive" title="Zum Publikums-Ausschnitt springen">⌖ Live</button>
+      <span class="target" id="targetInfo"></span>
+    </div>
+    <div id="editor" class="editor"></div>
+  </section>
+
+  <aside class="side">
+    <div class="preview-box">
+      <div class="preview-head"><b>Live beim Publikum</b> <span id="aspectText"></span></div>
+      <div id="previewOuter" class="preview-outer"><div id="preview" class="preview"></div></div>
+      <div class="cam-ctrl">
+        <button id="camPrev" title="Vorheriges System (←)">◀</button>
+        <select id="viewSelect" title="Ausschnitt wählen"></select>
+        <button id="camNext" title="Nächstes System (→)">▶</button>
+      </div>
+      <div class="cam-ctrl">
+        <span>Takte</span>
+        <input id="camFrom" placeholder="von" size="3">–<input id="camTo" placeholder="bis" size="3">
+        <button id="camMeasures">Zeigen</button>
+        <button id="camEditorView" title="Publikum sieht, was gerade im Editor zu sehen ist">= Editor</button>
+        <button id="camSave" title="Aktuellen Ausschnitt unter einem Namen merken">★ Merken</button>
+      </div>
+    </div>
+    <div class="tree-head">
+      <b>Markierungen</b>
+      <button id="addSection" title="Neuen Abschnitt anlegen">+ Abschnitt</button>
+    </div>
+    <div id="tree" class="tree"></div>
+  </aside>
+</main>
+<div id="toast" class="toast"></div>
+<script type="module" src="/js/presenter.js"></script>
+</body>
+</html>

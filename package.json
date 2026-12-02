@@ -1,0 +1,16 @@
+{
+  "name": "werkanalyse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Partitur live präsentieren und markieren",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "pdfjs-dist": "4.10.38",
+    "ws": "8.18.0"
+  }
+}

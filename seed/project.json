@@ -1,0 +1,593 @@
+{
+ "version": 1,
+ "title": "41. Ich sah einen neuen Himmel",
+ "sections": [
+  {
+   "id": "sec18",
+   "title": "1 · Ersteindruck",
+   "categories": [
+    {
+     "id": "c7",
+     "name": "Titel",
+     "color": "#e53935",
+     "note": "",
+     "points": [
+      {
+       "id": "p6",
+       "name": "Titel",
+       "visible": false,
+       "color": null,
+       "style": "fill",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s5",
+         "type": "rect",
+         "page": 1,
+         "x": 144.3,
+         "y": 39.2,
+         "w": 306.5,
+         "h": 22.799999999999997
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c10",
+     "name": "Komponist",
+     "color": "#fb8c00",
+     "note": "",
+     "points": [
+      {
+       "id": "p9",
+       "name": "Julian Dahlöf",
+       "visible": false,
+       "color": null,
+       "style": "fill",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s8",
+         "type": "rect",
+         "page": 1,
+         "x": 503.6,
+         "y": 78.1,
+         "w": 67.79999999999995,
+         "h": 15.200000000000003
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c12",
+     "name": "Text",
+     "color": "#fdd835",
+     "note": "",
+     "points": [
+      {
+       "id": "p11",
+       "name": "Liedtext (Offb 21)",
+       "visible": false,
+       "color": null,
+       "style": "outline",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s1",
+         "type": "rect",
+         "page": 1,
+         "x": 39.6,
+         "y": 151.52,
+         "w": 526.7,
+         "h": 30.919999999999987
+        },
+        {
+         "id": "s2",
+         "type": "rect",
+         "page": 1,
+         "x": 39.6,
+         "y": 310.28,
+         "w": 526.7,
+         "h": 43.160000000000025
+        },
+        {
+         "id": "s3",
+         "type": "rect",
+         "page": 1,
+         "x": 39.6,
+         "y": 481.28,
+         "w": 526.7,
+         "h": 39.56000000000006
+        },
+        {
+         "id": "s4",
+         "type": "rect",
+         "page": 1,
+         "x": 39.6,
+         "y": 664.16,
+         "w": 526.7,
+         "h": 39.56000000000006
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c17",
+     "name": "Tonart",
+     "color": "#8e24aa",
+     "note": "",
+     "points": [
+      {
+       "id": "p14",
+       "name": "C-Dur · 4/4 · Andante",
+       "visible": false,
+       "color": null,
+       "style": "fill",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s13",
+         "type": "rect",
+         "page": 1,
+         "x": 34,
+         "y": 87.72,
+         "w": 42,
+         "h": 132.52
+        }
+       ]
+      },
+      {
+       "id": "p16",
+       "name": "Wechsel nach F-Dur (T. 39)",
+       "visible": false,
+       "color": null,
+       "style": "fill",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s15",
+         "type": "rect",
+         "page": 3,
+         "x": 452,
+         "y": 60.0,
+         "w": 36,
+         "h": 123.0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sec21",
+   "title": "2 · Geistliche Botschaft",
+   "categories": [
+    {
+     "id": "c20",
+     "name": "Schriftstelle",
+     "color": "#00897b",
+     "note": "",
+     "points": [
+      {
+       "id": "p19",
+       "name": "Offenbarung 21,1–4",
+       "visible": false,
+       "color": null,
+       "style": "fill",
+       "showLabel": true,
+       "text": "1 Und ich sah einen neuen Himmel und eine neue Erde; denn der erste Himmel und die erste Erde verging, und das Meer ist nicht mehr.\n2 Und ich, Johannes, sah die heilige Stadt, das neue Jerusalem, von Gott aus dem Himmel herabfahren, bereitet als eine geschmückte Braut ihrem Manne.\n3 Und hörte eine große Stimme von dem Stuhl, die sprach: Siehe da, die Hütte Gottes bei den Menschen! Und er wird bei ihnen wohnen, und sie werden sein Volk sein, und er selbst, Gott mit ihnen, wird ihr Gott sein;\n4 und Gott wird abwischen alle Tränen von ihren Augen, und der Tod wird nicht mehr sein, noch Leid noch Geschrei noch Schmerz wird mehr sein; denn das Erste ist vergangen.\n— Offenbarung 21,1–4 (Luther 1912)",
+       "note": "",
+       "shapes": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sec52",
+   "title": "3 · Partitur kennenlernen",
+   "categories": [
+    {
+     "id": "c36",
+     "name": "Stimmen singen",
+     "color": "#1e88e5",
+     "note": "",
+     "points": [
+      {
+       "id": "p24",
+       "name": "Tenor T. 16–20",
+       "visible": false,
+       "color": "#1e88e5",
+       "style": "fill",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s22",
+         "type": "rect",
+         "page": 1,
+         "x": 272.16,
+         "y": 699.72,
+         "w": 294.12,
+         "h": 24.9
+        },
+        {
+         "id": "s23",
+         "type": "rect",
+         "page": 2,
+         "x": 39.6,
+         "y": 114.36,
+         "w": 290.52,
+         "h": 24.9
+        }
+       ]
+      },
+      {
+       "id": "p27",
+       "name": "Sopran T. 44–47",
+       "visible": false,
+       "color": "#d81b60",
+       "style": "fill",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s25",
+         "type": "rect",
+         "page": 3,
+         "x": 363.24,
+         "y": 257.64,
+         "w": 203.04,
+         "h": 25.08
+        },
+        {
+         "id": "s26",
+         "type": "rect",
+         "page": 3,
+         "x": 39.6,
+         "y": 464.64,
+         "w": 243.36,
+         "h": 24.9
+        }
+       ]
+      },
+      {
+       "id": "p30",
+       "name": "Alt T. 54–57",
+       "visible": false,
+       "color": "#43a047",
+       "style": "fill",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s28",
+         "type": "rect",
+         "page": 3,
+         "x": 424.08,
+         "y": 697.38,
+         "w": 142.2,
+         "h": 24.9
+        },
+        {
+         "id": "s29",
+         "type": "rect",
+         "page": 4,
+         "x": 39.6,
+         "y": 79.98,
+         "w": 376.2,
+         "h": 24.9
+        }
+       ]
+      },
+      {
+       "id": "p35",
+       "name": "Bass T. 58–65",
+       "visible": false,
+       "color": "#6d4c41",
+       "style": "fill",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s31",
+         "type": "rect",
+         "page": 4,
+         "x": 420.48,
+         "y": 162.78,
+         "w": 145.8,
+         "h": 24.9
+        },
+        {
+         "id": "s32",
+         "type": "rect",
+         "page": 4,
+         "x": 39.6,
+         "y": 348.9,
+         "w": 526.68,
+         "h": 24.9
+        },
+        {
+         "id": "s33",
+         "type": "rect",
+         "page": 4,
+         "x": 39.6,
+         "y": 535.02,
+         "w": 526.68,
+         "h": 24.9
+        },
+        {
+         "id": "s34",
+         "type": "rect",
+         "page": 4,
+         "x": 39.6,
+         "y": 753.18,
+         "w": 388.8,
+         "h": 24.9
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c37",
+     "name": "Schwere Stellen",
+     "color": "#f4511e",
+     "note": "Vor Ort markieren",
+     "points": []
+    },
+    {
+     "id": "c47",
+     "name": "Atempausen",
+     "color": "#00acc1",
+     "note": "",
+     "points": [
+      {
+       "id": "p41",
+       "name": "Alle T. 9–15",
+       "visible": false,
+       "color": null,
+       "style": "outline",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s38",
+         "type": "rect",
+         "page": 1,
+         "x": 419.04,
+         "y": 260.48,
+         "w": 147.24,
+         "h": 136.76
+        },
+        {
+         "id": "s39",
+         "type": "rect",
+         "page": 1,
+         "x": 39.6,
+         "y": 431.48,
+         "w": 526.68,
+         "h": 133.16
+        },
+        {
+         "id": "s40",
+         "type": "rect",
+         "page": 1,
+         "x": 39.6,
+         "y": 614.36,
+         "w": 232.2,
+         "h": 133.16
+        }
+       ]
+      },
+      {
+       "id": "p43",
+       "name": "T. 16",
+       "visible": false,
+       "color": null,
+       "style": "outline",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s42",
+         "type": "rect",
+         "page": 1,
+         "x": 272.16,
+         "y": 614.36,
+         "w": 78.48,
+         "h": 133.16
+        }
+       ]
+      },
+      {
+       "id": "p46",
+       "name": "T. 28–32",
+       "visible": false,
+       "color": null,
+       "style": "outline",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s44",
+         "type": "rect",
+         "page": 2,
+         "x": 389.88,
+         "y": 403.76,
+         "w": 176.4,
+         "h": 188.6
+        },
+        {
+         "id": "s45",
+         "type": "rect",
+         "page": 2,
+         "x": 39.6,
+         "y": 611.48,
+         "w": 522.36,
+         "h": 197.6
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c48",
+     "name": "Orchesterpartitur – besondere Stellen",
+     "color": "#5e35b1",
+     "note": "",
+     "points": []
+    },
+    {
+     "id": "c51",
+     "name": "Harmonische Analyse",
+     "color": "#c0ca33",
+     "note": "",
+     "points": [
+      {
+       "id": "p50",
+       "name": "Takt 14",
+       "visible": false,
+       "color": null,
+       "style": "fill",
+       "showLabel": true,
+       "text": "",
+       "note": "",
+       "shapes": [
+        {
+         "id": "s49",
+         "type": "rect",
+         "page": 1,
+         "x": 39.6,
+         "y": 614.36,
+         "w": 120.96,
+         "h": 133.16
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sec54",
+   "title": "4 · Phrasierung",
+   "categories": [
+    {
+     "id": "c53",
+     "name": "Phrasierung",
+     "color": "#3949ab",
+     "note": "Jeder macht seine fertig",
+     "points": []
+    }
+   ]
+  },
+  {
+   "id": "sec59",
+   "title": "5 · Interpretationsplan",
+   "categories": [
+    {
+     "id": "c55",
+     "name": "Dynamik",
+     "color": "#e53935",
+     "note": "",
+     "points": []
+    },
+    {
+     "id": "c56",
+     "name": "Agogik",
+     "color": "#fb8c00",
+     "note": "",
+     "points": []
+    },
+    {
+     "id": "c57",
+     "name": "Aussprache",
+     "color": "#00897b",
+     "note": "",
+     "points": []
+    },
+    {
+     "id": "c58",
+     "name": "Charakter",
+     "color": "#8e24aa",
+     "note": "Stelle 2× wiederholen",
+     "points": []
+    }
+   ]
+  },
+  {
+   "id": "sec61",
+   "title": "6 · Dirigierplan",
+   "categories": [
+    {
+     "id": "c60",
+     "name": "Dirigierplan",
+     "color": "#546e7a",
+     "note": "",
+     "points": []
+    }
+   ]
+  },
+  {
+   "id": "sec64",
+   "title": "7 · Probenplanung",
+   "categories": [
+    {
+     "id": "c63",
+     "name": "Probenplanung",
+     "color": "#6d4c41",
+     "note": "",
+     "points": [
+      {
+       "id": "p62",
+       "name": "Probenplan",
+       "visible": false,
+       "color": null,
+       "style": "fill",
+       "showLabel": true,
+       "text": "Anzahl Proben: …\nGeneralprobe: …\nZeitplanung: …",
+       "note": "",
+       "shapes": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sec66",
+   "title": "Vor Ort",
+   "categories": [
+    {
+     "id": "c65",
+     "name": "Spontan",
+     "color": "#ff1744",
+     "note": "",
+     "points": []
+    }
+   ]
+  }
+ ],
+ "views": []
+}

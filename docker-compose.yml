@@ -1,0 +1,29 @@
+services:
+  werkanalyse:
+    build: .
+    image: werkanalyse:latest
+    container_name: werkanalyse
+    restart: unless-stopped
+    environment:
+      PRESENTER_PASSWORD: ${PRESENTER_PASSWORD:?PRESENTER_PASSWORD in .env setzen}
+      VIEW_PASSWORD: ${VIEW_PASSWORD:-}
+    volumes:
+      - werkanalyse-data:/data
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:-traefik}
+      - traefik.http.routers.werkanalyse.rule=Host(`${DOMAIN:?DOMAIN in .env setzen}`)
+      - traefik.http.routers.werkanalyse.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.werkanalyse.tls=true
+      - traefik.http.routers.werkanalyse.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      - traefik.http.services.werkanalyse.loadbalancer.server.port=3000
+
+volumes:
+  werkanalyse-data:
+
+networks:
+  proxy:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik}
